@@ -29,6 +29,7 @@ from .observed_2026_11_22 import SEARCH_TOTAL_COUNT as SEARCH_TOTAL_COUNT_2026_1
 from .observed_2026_12_04 import OBSERVED_NAMES as OBSERVED_NAMES_2026_12_04
 from .observed_2026_12_04 import OBSERVED_ON as OBSERVED_ON_2026_12_04
 from .observed_2026_12_04 import SEARCH_TOTAL_COUNT as SEARCH_TOTAL_COUNT_2026_12_04
+from .observed_relationships_2026_12_05 import OBSERVED_RELATIONSHIPS, OBSERVED_ON as REL_OBSERVED_ON
 
 
 def catalog_repository_names() -> tuple[str, ...]:
@@ -141,4 +142,16 @@ def observation_reconfirm_2026_12_04() -> dict[str, object]:
         "later_only": tuple(sorted(later - earlier)),
         "earlier_only": tuple(sorted(earlier - later)),
         "name_set_equal": earlier == later,
+    }
+
+
+def observed_vsa_relationships() -> dict[str, object]:
+    """Report observed VSA substrate relationship edges. Does not mutate catalog."""
+    return {
+        "observed_on": REL_OBSERVED_ON,
+        "relationship_count": len(OBSERVED_RELATIONSHIPS),
+        "relationships": [
+            {"kind": r.kind, "source": r.source, "target": r.target}
+            for r in OBSERVED_RELATIONSHIPS
+        ],
     }
