@@ -29,7 +29,10 @@ from .observed_2026_11_22 import SEARCH_TOTAL_COUNT as SEARCH_TOTAL_COUNT_2026_1
 from .observed_2026_12_04 import OBSERVED_NAMES as OBSERVED_NAMES_2026_12_04
 from .observed_2026_12_04 import OBSERVED_ON as OBSERVED_ON_2026_12_04
 from .observed_2026_12_04 import SEARCH_TOTAL_COUNT as SEARCH_TOTAL_COUNT_2026_12_04
-from .observed_relationships_2026_12_05 import OBSERVED_RELATIONSHIPS, OBSERVED_ON as REL_OBSERVED_ON
+from .observed_2026_12_06 import OBSERVED_NAMES as OBSERVED_NAMES_2026_12_06
+from .observed_2026_12_06 import OBSERVED_ON as OBSERVED_ON_2026_12_06
+from .observed_2026_12_06 import SEARCH_TOTAL_COUNT as SEARCH_TOTAL_COUNT_2026_12_06
+from .observed_relationships_2026_12_06 import OBSERVED_RELATIONSHIPS, OBSERVED_ON as REL_OBSERVED_ON
 
 
 def catalog_repository_names() -> tuple[str, ...]:
@@ -139,6 +142,21 @@ def observation_reconfirm_2026_12_04() -> dict[str, object]:
         "later_on": OBSERVED_ON_2026_12_04,
         "earlier_total_count": SEARCH_TOTAL_COUNT_2026_11_22,
         "later_total_count": SEARCH_TOTAL_COUNT_2026_12_04,
+        "later_only": tuple(sorted(later - earlier)),
+        "earlier_only": tuple(sorted(earlier - later)),
+        "name_set_equal": earlier == later,
+    }
+
+
+def observation_reconfirm_2026_12_06() -> dict[str, object]:
+    """Compare 2026-12-04 frozen search to 2026-12-06. Does not mutate the catalog."""
+    earlier = set(OBSERVED_NAMES_2026_12_04)
+    later = set(OBSERVED_NAMES_2026_12_06)
+    return {
+        "earlier_on": OBSERVED_ON_2026_12_04,
+        "later_on": OBSERVED_ON_2026_12_06,
+        "earlier_total_count": SEARCH_TOTAL_COUNT_2026_12_04,
+        "later_total_count": SEARCH_TOTAL_COUNT_2026_12_06,
         "later_only": tuple(sorted(later - earlier)),
         "earlier_only": tuple(sorted(earlier - later)),
         "name_set_equal": earlier == later,
